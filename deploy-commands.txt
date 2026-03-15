@@ -1,0 +1,37 @@
+КОМАНДЫ ДЛЯ ПРАВИЛЬНОГО ДЕПЛОЯ
+
+1. ОЧИСТКА СЕРВЕРА (выполнить на сервере):
+   ssh root@45.91.8.200
+   cd /var/www/zabsite
+   rm -rf node_modules .next .git .DS_Store *.log .env.local .env.development .vercel
+
+   Или одной командой:
+   ssh root@45.91.8.200 'cd /var/www/zabsite && rm -rf node_modules .next .git .DS_Store *.log .env.local .env.development .vercel'
+
+2. ПЕРЕНОС НУЖНЫХ ФАЙЛОВ (выполнить локально из папки проекта):
+
+   # Основные файлы конфигурации
+   scp package.json package-lock.json root@45.91.8.200:/var/www/zabsite/
+   scp next.config.ts tsconfig.json root@45.91.8.200:/var/www/zabsite/
+   scp postcss.config.mjs root@45.91.8.200:/var/www/zabsite/
+
+   # Исходный код
+   scp -r src root@45.91.8.200:/var/www/zabsite/
+
+   # Публичные файлы
+   scp -r public root@45.91.8.200:/var/www/zabsite/
+
+   # Собранный проект
+   scp -r .next root@45.91.8.200:/var/www/zabsite/
+
+   # База данных (если нужна)
+   scp site.db root@45.91.8.200:/var/www/zabsite/
+
+3. УСТАНОВКА ЗАВИСИМОСТЕЙ НА СЕРВЕРЕ:
+   ssh root@45.91.8.200 'cd /var/www/zabsite && npm ci --production'
+
+4. ЗАПУСК ПРИЛОЖЕНИЯ:
+   ssh root@45.91.8.200 'cd /var/www/zabsite && npm start'
+
+   Или с PM2:
+   ssh root@45.91.8.200 'cd /var/www/zabsite && pm2 start npm --name "zabsite" -- start'

@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# database (не коммитим базу на git, лучше на сервере создать отдельно)
+site.db
+
 # production
 /build
 
